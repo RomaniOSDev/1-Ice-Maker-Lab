@@ -1,5 +1,6 @@
 import Foundation
 import AdjustSdk
+import AppTrackingTransparency
 import UIKit
 
 final class AdjustManager: NSObject {
@@ -7,6 +8,7 @@ final class AdjustManager: NSObject {
 
     private let storage = IntegrationStorage.shared
     private var didStart = false
+    private var isRequestingTracking = false
     private let attributionLock = NSLock()
     private var attributionWaiters: [CheckedContinuation<Void, Never>] = []
     private var attributionReceived = false
@@ -28,11 +30,40 @@ final class AdjustManager: NSObject {
 
         guard let config = ADJConfig(appToken: appToken, environment: environment) else { return }
         config.logLevel = ADJLogLevel.suppress
+        config.attConsentWaitingInterval = 30
         config.delegate = self
         Adjust.initSdk(config)
 
         prefetchIdentifiers()
         pollAttributionOnce()
+    }
+
+    /// Shows the system ATT prompt once the app is on screen. Safe to call on every foreground.
+    func requestTrackingAuthorizationIfNeeded() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            self?.presentTrackingPrompt()
+        }
+    }
+
+    private func presentTrackingPrompt() {
+        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+            refreshIdfa()
+            return
+        }
+        guard !isRequestingTracking else { return }
+        isRequestingTracking = true
+        ATTrackingManager.requestTrackingAuthorization { [weak self] _ in
+            self?.isRequestingTracking = false
+            self?.refreshIdfa()
+            // Tell Adjust the user answered so it stops waiting out the consent interval.
+            Adjust.requestAppTrackingAuthorization { _ in }
+        }
+    }
+
+    private func refreshIdfa() {
+        Adjust.idfa { [weak self] idfa in
+            self?.storage.setIdfa(idfa)
+        }
     }
 
     private func prefetchIdentifiers() {

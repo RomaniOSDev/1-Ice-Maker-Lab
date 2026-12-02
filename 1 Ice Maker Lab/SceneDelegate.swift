@@ -28,7 +28,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
     }
 
-    func sceneDidBecomeActive(_ scene: UIScene) {}
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        AdjustManager.shared.requestTrackingAuthorizationIfNeeded()
+    }
 
     func sceneDidDisconnect(_ scene: UIScene) {}
     func sceneWillResignActive(_ scene: UIScene) {}
