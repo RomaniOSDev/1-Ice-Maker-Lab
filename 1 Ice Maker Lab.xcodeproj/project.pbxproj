@@ -60,6 +60,10 @@
 		964BD937DD8953F7AC6AB8B9 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = C7E999F37F495189BE2FF4B4 /* FirebaseMessaging */; };
 		9BA7B938B5975EC4975F75B6 /* IntegrationStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A8FFA1C5A06545BA00985CA /* IntegrationStorage.swift */; };
 		A1C4E8B3309B6FAA001B2D46 /* LegalWebSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C4E8B2309B6FAA001B2D46 /* LegalWebSheet.swift */; };
+		B1SETUP11309C00010001AA11 /* SetupResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1SETUP01309C00010001AA11 /* SetupResolver.swift */; };
+		B1SETUP12309C00010001AA11 /* RemoteEntryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1SETUP02309C00010001AA11 /* RemoteEntryProbe.swift */; };
+		B1SETUP13309C00010001AA11 /* LaunchSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1SETUP03309C00010001AA11 /* LaunchSessionStore.swift */; };
+		B1SETUP14309C00010001AA11 /* WebDocumentSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1SETUP04309C00010001AA11 /* WebDocumentSurfaceView.swift */; };
 		C1D2E3F4309C20010001CC07 /* AdjustSdk in Frameworks */ = {isa = PBXBuildFile; productRef = C1D2E3F4309C20010001CC06 /* AdjustSdk */; };
 		C2977DB518015DDA973182DE /* PushNotificationURLRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F47B99DD5D750428C7FA00F /* PushNotificationURLRouter.swift */; };
 		D2040E5E76AF5A5CAC73FEEA /* IntegrationConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7761561F1F35CD7BBC8B7D1 /* IntegrationConfig.swift */; };
@@ -152,6 +156,10 @@
 		A1B2C3D4309C00010001AA01 /* StartAppConfiguration+App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StartAppConfiguration+App.swift"; sourceTree = "<group>"; };
 		A1B2C3D4309C00010001AA02 /* StartAppSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartAppSecrets.swift; sourceTree = "<group>"; };
 		A1C4E8B2309B6FAA001B2D46 /* LegalWebSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalWebSheet.swift; sourceTree = "<group>"; };
+		B1SETUP01309C00010001AA11 /* SetupResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupResolver.swift; sourceTree = "<group>"; };
+		B1SETUP02309C00010001AA11 /* RemoteEntryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteEntryProbe.swift; sourceTree = "<group>"; };
+		B1SETUP03309C00010001AA11 /* LaunchSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSessionStore.swift; sourceTree = "<group>"; };
+		B1SETUP04309C00010001AA11 /* WebDocumentSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebDocumentSurfaceView.swift; sourceTree = "<group>"; };
 		B5763F3B643D704FC7BB6A47 /* Pods_1_Ice_Maker_Lab.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_1_Ice_Maker_Lab.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		DCE3C042B5F83BA05DDDFA6A /* Pods-1 Ice Maker Lab.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-1 Ice Maker Lab.release.xcconfig"; path = "Target Support Files/Pods-1 Ice Maker Lab/Pods-1 Ice Maker Lab.release.xcconfig"; sourceTree = "<group>"; };
 		F4811D26BDFD58A89C1AF58C /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -473,6 +481,7 @@
 				30BAC46D309B6FAA001B2D45 /* Models */,
 				30BAC474309B6FAA001B2D45 /* Resources */,
 				35A1A7D764B5574FB2A6FBB6 /* Integration */,
+				B1SETUP05309C00010001AA11 /* setup */,
 				30BAC47C309B6FAA001B2D45 /* Services */,
 				A1B2C3D4309C00010001AA05 /* StartApp */,
 				30BAC47D309B6FAA001B2D45 /* AppDelegate.swift */,
@@ -535,6 +544,17 @@
 				A1B2C3D4309C00010001AA02 /* StartAppSecrets.swift */,
 			);
 			path = StartApp;
+			sourceTree = "<group>";
+		};
+		B1SETUP05309C00010001AA11 /* setup */ = {
+			isa = PBXGroup;
+			children = (
+				B1SETUP03309C00010001AA11 /* LaunchSessionStore.swift */,
+				B1SETUP02309C00010001AA11 /* RemoteEntryProbe.swift */,
+				B1SETUP01309C00010001AA11 /* SetupResolver.swift */,
+				B1SETUP04309C00010001AA11 /* WebDocumentSurfaceView.swift */,
+			);
+			path = setup;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -725,6 +745,10 @@
 				C2977DB518015DDA973182DE /* PushNotificationURLRouter.swift in Sources */,
 				6EE46C84A1095C70979DF1AB /* AdjustManager.swift in Sources */,
 				E23DB9179F8956619180DE2C /* IntegrationBootstrap.swift in Sources */,
+				B1SETUP11309C00010001AA11 /* SetupResolver.swift in Sources */,
+				B1SETUP12309C00010001AA11 /* RemoteEntryProbe.swift in Sources */,
+				B1SETUP13309C00010001AA11 /* LaunchSessionStore.swift in Sources */,
+				B1SETUP14309C00010001AA11 /* WebDocumentSurfaceView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -791,7 +815,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -838,7 +862,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -994,7 +1018,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_DEBUG_DYLIB = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1006,7 +1030,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -1029,7 +1053,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_DEBUG_DYLIB = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -1041,7 +1065,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

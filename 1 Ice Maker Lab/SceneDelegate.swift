@@ -4,6 +4,7 @@ import SwiftUI
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    private var setupResolver: SetupResolver?
 
     func scene(
         _ scene: UIScene,
@@ -12,11 +13,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = IntegrationBootstrap.makeRoot {
-            UIHostingController(rootView: ContentView())
-        }
-        window.makeKeyAndVisible()
         self.window = window
+        setupResolver = SetupResolver(window: window)
+        window.rootViewController = setupResolver?.resolveEntryViewController()
 
         if let response = connectionOptions.notificationResponse {
             let userInfo = response.notification.request.content.userInfo
@@ -26,6 +25,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 }
             }
         }
+
+        window.makeKeyAndVisible()
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {

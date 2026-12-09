@@ -188,6 +188,25 @@ final class AdjustManager: NSObject {
             storage.setIdfv(vendor)
         }
     }
+
+    /// Waits for the Adjust install id and any attribution that arrives in time, then reads IDFA.
+    func prepareCampaignPayload(timeoutSeconds: TimeInterval = 8) async {
+        let deadline = Date().addingTimeInterval(timeoutSeconds)
+        async let attribution: Void = waitForAttribution(timeoutSeconds: timeoutSeconds)
+        async let ids: Void = ensureIdentifiersSettled(timeoutSeconds: timeoutSeconds)
+        _ = await (attribution, ids)
+
+        while ATTrackingManager.trackingAuthorizationStatus == .notDetermined, Date() < deadline {
+            try? await Task.sleep(nanoseconds: 200_000_000)
+        }
+
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            Adjust.idfa { [weak self] idfa in
+                self?.storage.setIdfa(idfa)
+                continuation.resume()
+            }
+        }
+    }
 }
 
 extension AdjustManager: AdjustDelegate {
